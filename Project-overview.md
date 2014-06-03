@@ -13,6 +13,5 @@ Example - using a rule to turn attribute "cpu_temperature_ok" to false, when the
 Reaction is a set of action that will be invoked when an attribute becomes a certain value. Example - send a mail, when attribute "cpu_temperature_ok" on the node "cpu" becomes false or write message to a logfile, when S.M.A.R.T error occur.
 
 ### User manual
-- [System requirements](System requirements)
 - [Describing a model](Describing a model) 
 - [Operating a model](Operating a model)
