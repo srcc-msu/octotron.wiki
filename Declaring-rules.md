@@ -1,7 +1,8 @@
 Rules are described by python dictionary. The key declares attribute name, the value describes the rule itself.
 A rule is recalculated every time, when any attribute of the containing object get updated. All predefined rules check that attribute is valid and has been updated since first declaration - otherwise rules will not work and will return a default value.
+
 Attributes, produced by rules, are not different from usual attributes, except being silently updated by rules.
-If the rule can not be applied to specified attributes (for example numerical operation on strings) - the execution will be terminated.
+If the rule can not be applied to specified attributes (for example numerical operation on strings) - the ExceptionModelError will be thrown and execution will be terminated. The model must be consistent and must not have constructions.
 
 #### Example of UPS rules:
 ```python
