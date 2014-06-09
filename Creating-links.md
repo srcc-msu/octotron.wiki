@@ -1,7 +1,7 @@
 Links represent any physical or logical links between objects. Links may have attributes attached to them and they *must* have the attribute called `type`.
 
-Links are declared by special connecting functions: `function(group1, group2, types)`
-All functions connect two group of links by a special pattern, and generate links of the specified type. Groups may be `OctoObject` or `OctoObjectList` - it depends on the function. All such function are capable of producing many link with different types at once.
+Links are declared by special connecting functions: `function(param1, param2, types)`
+All functions connect two group of links by a special pattern, and generate links of the specified type. Params may be `OctoObject` or `OctoObjectList` - it depends on the function. All such functions are capable of producing many link with different types at once.
 
 ### Table of connecting functions
 
