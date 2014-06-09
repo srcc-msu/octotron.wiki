@@ -1,0 +1,37 @@
+Links represent any physical or logical links between objects. Links may have attributes attached to them and they *must* have the attribute called `type`.
+
+Links are declared by special connecting functions: `function(group1, group2, types)
+All functions connect two group of links by a special pattern, and generate links of the specified type. Groups may be `OctoObject` or `OctoObjectList` - it depends on the function. All such function are capable of producing many link with different types at once.
+
+### Table of connecting functions
+
+Return type | Function | Description
+----|----|----
+OctoLink | OneToOne(OctoObject, OctoObject, links...) | Link from the 1st object to the 2nd object
+OctoLinkList | EveryToOne(OctoObjectList, OctoObject, links...) | Links from all objects in the list to the single object
+OctoLinkList | OneToEvery(OctoObject, OctoObjectList, links...) | Links from a single object to all objects in the list
+OctoLinkList | EveryToEvery(OctoObjectList, OctoObjectList, links...) | Links from Nth object in the 1st list to Nth object in the 2nd list, lists sizes must match
+OctoLinkList | AllToAll(OctoObjectList, OctoObjectList, links...) | Links from every object in the 1st list to every object in the 2nd list
+OctoLinkList | EveryToChunks(OctoObjectList, OctoObjectList, links...) | connect every object from the 1st list with chunks of `K` objects in the 2nd list, size of the 2nd list must be `K` times bigger than the size of the 1st list
+OctoLinkList | ChunksToEvery(OctoObjectList, OctoObjectList, links...) | connect chunks of `K` objects from the 1st list with the corresponding object in the 2nd list, size of the 1st list must be `K` times bigger than the size of the 2nd list
+
+#### Example of links creation
+
+```python
+
+link_contain = {"type" : "contain"}
+link_power = {"type" : "power"}
+
+chassis = CreateObject()
+
+nodes = CreateObjects(count = N)
+cpus = CreateObjects(count = N * 2)
+
+# connect chassis with every node
+OneToEvery(chassis, nodes
+	, link_contain) 
+
+# connect every node with 2 cpus, create pair of links for each connection
+EveryToChunks(nodes, cpus
+	, link_contain, link_power)
+```
