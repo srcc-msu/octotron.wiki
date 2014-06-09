@@ -12,7 +12,7 @@ float|Double
 
 #### Attributes description
 
-Attributes are described by filling a python dictionary. The key declares an attribute name, the value declare an attribute default value and type. Each object will get an individual copy of the specified attributes with and exception of static attributes.
+Attributes are described by filling a python dictionary. The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes.
 
 #### Static attributes
 
