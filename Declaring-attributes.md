@@ -1,6 +1,6 @@
 #### Attributes types
 
-The attribute types must conform to allowed Java types. Other types are not allowed for now.
+Attribute types must conform to allowed Java types. Other types are not allowed for now.
 
 Python type| Java type 
 -----------|----------
