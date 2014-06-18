@@ -1,3 +1,4 @@
 - [Project overview](Project-overview)
 - [Describing a model](Describing-a-model)
+- [Generating a model](Generating-a-model)
 - [Operating a model](Operating-a-model)
