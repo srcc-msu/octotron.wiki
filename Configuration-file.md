@@ -1,7 +1,7 @@
 The configuration file is described in Json format.
 
 Example of configuration:
-
+```json
     {
         "db":
         {
@@ -43,6 +43,7 @@ Example of configuration:
     		"control" : { "user" : "", "password" : "" }
     	}
     }
+```
 
 #### `db` section
 - db.name - prefix for all model files
