@@ -16,3 +16,7 @@ Reaction is a set of action that will be invoked when an attribute becomes a cer
 - [Describing a model](Describing-a-model)
 - [Generating and starting a model](Generating-and-starting-a-model)
 - [Operating a model](Operating-a-model)
+
+The repository contains a small sample model, that can be used to explore and test the system.
+Clone the repository and run the model. 
+visit http://127.0.0.1:4448/modify/import?path=obj(ip==10.0.0.1).out_n().q(lid==0)&name=temperature&value=99 in your browser - the entry `very high cpu temperature` must appear in the log file in `log` directory.
