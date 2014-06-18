@@ -1,0 +1,1 @@
+To create and operate a model you should provide a [runtime configuration file](Configuration-file) - it contains some database configuration, http request handler configuration and information about logging/used scripts.
