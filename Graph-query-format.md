@@ -32,6 +32,16 @@ For example, if you need to get all objects, representing disks in nodes of a si
 |target|no params|get all object that are target for the current list of links|
 
 #### Example of queries:
-`obj(ip==192.168.1.27).out_n(type==include).q(type==ems_sensor).q(id==0)`
-`obj(type==queue).q(queue_name==regular)`
-`obj(node==node-34-01).out_n(type==contain).q(descr==eth0)`
+```c
+# get ems sensor on ems system with ip 192.168.1.1
+obj(ip==192.168.1.1).out_n(type==include).q(type==ems_sensor).q(id==0)
+
+# get batch queue regular
+obj(type==queue).q(queue_name==regular)
+
+# get interface eth0 for node node-34-01
+obj(node==node-34-01).out_n(type==contain).q(descr==eth0) 
+
+# get all chassis, that has overheating cpus
+obj(type==node).out_n(type==contain).q(type==cpu).q(temp_ok==false).in_n().in_n().uniq() 
+```
