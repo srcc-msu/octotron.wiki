@@ -1,0 +1,1 @@
+View operations allows to query any information about model state, but do not allow to change anything.
