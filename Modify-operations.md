@@ -3,6 +3,7 @@ Important moment - import operations perform a strict type checking and terminat
 
 #### Import request `import`
 Add specified data to the import queue, such update will cause recalculation of rules and invocation of reactions.
+Note: import does not produce a result immediately, the import request is queued and will be executed after completion of earlier request.
 - `path` - object to be updated
 - `name` - name of the attribute to be updated
 - `value` - new value, must be same type as previous
