@@ -28,7 +28,7 @@ Chain method `Log(String log_key)` adds an entry to a logfile in json format.
 
 Chain method `Exec(String script_key, String... params)` executes a `script_key` script, it will get the specified `params` and 5 predefined parameters: `timestamp`, `reaction status`, `reaction description`, `object attributes`, `parent object attributes`. See [scripts/react_config.sh](https://github.com/srcc-msu/octotron/blob/master/scripts/react_config.sh) and [scripts/react_mail.sh](https://github.com/srcc-msu/octotron/blob/master/scripts/react_mail.sh) for example of a simple reaction.
 
-Scripts and logfiles are not filenames directly - model uses a special keys for it. Keys are expanded to corresponding filenames in the configuration file (see operating a model).
+Scripts and logfiles are not filenames directly - model uses a special keys for it. Keys are expanded to corresponding filenames in the [configuration file](Configuration-file).
 
 ##### method: Print
 
