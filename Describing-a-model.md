@@ -9,4 +9,4 @@ A typical model description should include next components:
 - [objects creation and assignment attributes, rules and reaction to them](Creating-objects)
 - [declaration of links between objects](Creating-links)
 
-Next step - [generating a model](Generating-a-model) from resulting script.
+After you have finished a description of the model, see [generating and starting a model](Generating-and-starting-a-model).
