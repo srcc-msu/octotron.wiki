@@ -51,3 +51,12 @@ Show version of the dsl (python api), version of the request processor and versi
 ```c
 /view/version
 ```
+
+#### Export graph information `export`
+Export the graph information in specific format.
+- `format` currently only supported format is dot (graphviz)
+
+##### example
+```c
+/view/export?format=dot
+```
