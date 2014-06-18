@@ -14,5 +14,5 @@ Reaction is a set of action that will be invoked when an attribute becomes a cer
 
 ### See also
 - [Describing a model](Describing-a-model)
-- [Generating a model](Generating-a-model)
+- [Generating and starting a model](Generating-and-starting-a-model)
 - [Operating a model](Operating-a-model)
