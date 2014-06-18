@@ -1,5 +1,5 @@
 To create and operate a model you should provide a runtime configuration file - it contains some database configuration, http request handler configuration and information about logging/used scripts.
-See [Configuration-file](Configuration-file) for details.
+See [configuration file](Configuration-file) for details.
 
 To create a model, run jython(*not* a standard python) on your main model file, providing the path to octotron.jar and configuration file as a parameter.
 
