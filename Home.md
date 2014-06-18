@@ -1,4 +1,4 @@
 - [Project overview](Project-overview)
-- [Describing a model](Describing-a-model)
-- [Generating and starting a model](Generating-and-starting-a-model)
-- [Operating a model](Operating-a-model)
+- [Model description](Describing-a-model)
+- [Model creation](Generating-and-starting-a-model)
+- [System control](Operating-a-model)
