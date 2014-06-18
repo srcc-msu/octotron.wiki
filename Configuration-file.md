@@ -1,7 +1,5 @@
 The configuration file is described in Json format.
 
-#### Configuration file layout description
-
 Example of configuration:
 
     {
