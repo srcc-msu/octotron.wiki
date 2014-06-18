@@ -1,6 +1,12 @@
-To describe a model you need to complete next steps:
-- [declare attributes](Declaring-attributes)
-- [declare rules](Declaring-rules)
-- [declare reaction](Declaring-reactions)
-- [create objects and assign attributes, rules and reaction to them](Creating-objects)
-- [connect objects by links](Creating-links)
+To describe a model you need to write a python script, which will generate a model and store it on the disc for a further usage.
+Python is used instead of a custom configuration format - it is easy enough to understand without previous Python usage experience and also allows to do some complex generation, if you need it.
+
+A typical model description should include next components:
+
+- [attributes declaration](Declaring-attributes)
+- [rules declaration](Declaring-rules)
+- [reactions declaration](Declaring-reactions)
+- [objects creation and assignment attributes, rules and reaction to them](Creating-objects)
+- [declaration of links between objects](Creating-links)
+
+Next step - [generating a model](Generating-a-model) from resulting script.
