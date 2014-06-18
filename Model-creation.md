@@ -1,11 +1,13 @@
 To create and run a model you must provide a runtime configuration file - it contains a database configuration, http request handler configuration and information about logging/used scripts.
 See [configuration file](Configuration-file) for details.
 
+### Creation procedure
+
 To create a model, run jython(*not* a standard python) on your main model file, providing the path to octotron.jar and configuration file as a parameter.
 
 `jython -J-cp lib/octotron.jar sample_src/sample.py sample_src/config.json`
 
-###### Creating a model with Makefile
+##### Creating a model with Makefile
 Repace next variables in `Makefile.config`:
 
 - MODEL_FILE - path to the main model file
@@ -23,7 +25,7 @@ It requires a param `-Dsun.net.httpserver.nodelay=true` to prevent the http comp
 
 `make run`
 
-### Test if it works
+#### Test if it works
 
 1) Copy above commands to create sample database or run command: `make model run`
 
