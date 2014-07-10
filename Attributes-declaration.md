@@ -10,6 +10,8 @@ long|Long
 int|Long
 float|Double
 
+Attributes must not start with underscore - such names are reserved for service purpose.
+
 #### Attributes description
 
 Attributes are described by filling a python dictionary. The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes.
