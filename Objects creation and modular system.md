@@ -1,6 +1,6 @@
 Objects can be created by two functions:
 
-`CreateObject(modules)` returns a simple object (instance of `ModelObject`)
+`CreateObject(modules)` returns a single object (instance of `ModelObject`)
 `CreateObjects(count, modules)` returns a list of object (instance of `ModelObjectList`)
 
 Those functions create required objects and assign to them attributes, rules and reactions from modules. 
@@ -8,13 +8,13 @@ Those functions create required objects and assign to them attributes, rules and
 ####Modular system
 
 Modules are python dictionaries, that contain special entries with next keys:
-* static - see [Attributes](Attributes-declaration)
-* const - see [Attributes](Attributes-declaration)
-* sensor - see [Attributes](Attributes-declaration)
-* var - see [Rules](Rules-declaration)
-* react - see [Reactions](Reactions-declaration)
+* "static" - see [Attributes](Attributes-declaration)
+* "const" - see [Attributes](Attributes-declaration)
+* "sensor" - see [Attributes](Attributes-declaration)
+* "var" - see [Rules](Rules-declaration)
+* "react" - see [Reactions](Reactions-declaration)
 
-You may pass any amount of modules to object creation functions - they will merge them to one. We provide some modules in octopy_lib, you may describe your own modules, or declare them in-place, see [sample](/srcc-msu/octotron/tree/master/sample_model/sample.py) and [sample_lib](/srcc-msu/octotron/tree/master/sample_model/sample_lib.py)
+You may pass any amount of modules to object creation functions - they will be merged together. We provide some modules in octopy_lib, you may describe your own modules, or declare them in-place, see [sample](/srcc-msu/octotron/tree/master/sample_model/sample.py) and [sample_lib](/srcc-msu/octotron/tree/master/sample_model/sample_lib.py)
 
 ####Example of object creation with in-place module declaration:
 
