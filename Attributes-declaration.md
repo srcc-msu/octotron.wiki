@@ -1,4 +1,13 @@
-#### Attributes types
+#### Attributes 
+
+Attributes are used to store any data in the model, the stored value can be accessed by attribute's name. 
+The value of the attribute mat be changed, but the value type can not be changed after first declaration and can not be renamed.
+
+The valid attribute name must include only lowercase and uppercase letters, numbers and underscores. The name must not start with a number and usual user attributes should not start with underscore - such names may be reserved for service purpose. 
+Regexp to check user attributes names: `[a-zA-Z][a-zA-Z0-9_]*`
+Regexp to check service attributes names: `_[a-zA-Z0-9_]*`
+
+#### Attributes value types
 
 Attribute types must conform to allowed Java types. Other types are not allowed for now.
 
@@ -10,17 +19,17 @@ long|Long
 int|Long
 float|Double
 
-Attributes must not start with underscore - such names are reserved for service purpose.
+#### Attributes types
+
+There are 4 attributes type:
+
+* static - static attribute, that persists in a single state across all objects. Фny modification to the static attribute will affect all objects.
+* const - constant attribute, that represents some constant, that should not be changed very often. 
+* sensor - attribute for storing any sensor values. Sensors - any external inputs.
+* var - attribute that is calculated by a rule, should not be modified manually.
 
 #### Attributes description
-
-Attributes are described by filling a python dictionary. The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes.
-
-#### Static attributes
-
-If an attribute name starts with prefix `_static_`, the attribute is considered to be 'static' attribute. The value of such attribute is stored not individually on each object, but in the special area only once.
-All object have access to such attributes and any modification to the static attribute will affect all objects.
-Important: static attributes are not updated during execution and some rules will not work for them.
+Attributes are described by filling a corresponding section in python dictionary(see modules for details). The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes.
 
 #### Valid/invalid attributes
 
@@ -28,15 +37,21 @@ All attributes are considered to be valid by default, but an attribute can be ma
 
 #### Example of UPS attributes:
 ```python
-ups_snmp_attributes = {
-	"type" : "ups",
-	"capacity" : 100,
+ups_snmp_module = {
+	"static" : {
+		"static_capacity_min" : 30
+	},
+	
+	"const" : {
+		"type" : "ups",
+	},
 
-	"_static_capacity_min" :  30,
+	"sensor" : {
+		"capacity" : 100,
+	},
 
-	"output_status" : "onLine",
-
-	"battery_status" : "",
-	"_static_battery_status_ref" : "batteryNormal",
+	"var" : {
+		"ups_capacity_ok" : LowerArgThreshold("capacity", "static_capacity_min"),
+	}
 }
 ```
