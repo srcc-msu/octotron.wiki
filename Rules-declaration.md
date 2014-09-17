@@ -1,4 +1,4 @@
-Rules are described in a corresponding section of python dictionary. The key declares attribute name, the value describes the rule itself.
+Rules are described in a corresponding section of module description. The key declares attribute name, the value describes the rule itself.
 A rule is recalculated only when a dependent attribute changes. All predefined rules check that attribute is valid and has been updated since first declaration - otherwise rules will not work and will return a default value.
 
 Attributes, produced by rules, are not different from usual attributes, except being silently updated by rules. 
@@ -15,7 +15,16 @@ ups_snmp_module = {
 ```
 
 #### Table of implemented rules
-dependency_type := EDependencyType.SELF | EDependencyType.OUT | EDependencyType.IN | EDependencyType.ALL
+
+Some rules use parameter dependency_type, it may be one of the following:
+*EDependencyType.SELF - сам объект
+*EDependencyType.OUT - соседи по исходящей связи 
+*EDependencyType.IN - соседи по входящей связи
+*EDependencyType.ALL - все соседи
+
+Some rules have suffix `Aprx`. Such rules are used for comparing numbers with approximation. Ie `a ~= b` <=> `a > b - aprx && a < b + aprx`.
+
+Some rules have version with `Arg` suffix/prefix and without it. If the suffix presents, it means that the rule reads from the graph a required argument, if the suffix absents - the value must be specified directly in the rule.
 
 Rule | Description | Default value
 ----|----|---
@@ -24,9 +33,9 @@ AggregateLongSum(dependency_type, attribute1, attribute2, ..) | Get a sum of all
 AggregateMatchCount(value, dependency_type, attribute1, attribute2, ..) | Get the number of attributes matching from the list with values matching `value` | 0
 AggregateNotMatchCount(String detect_str, Object match) | Get the number of attributes matching from the list with values *NOT* matching `value` | 0
 ArgMatch(String param, String match_arg) | Check that value of `param` attribute matches the value of `match_arg` attribute, does *NOT* check if `match_arg` is valid | true
-ArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of `param` attribute matches the value of `match_arg` attribute with approximation `aprx`, does *NOT* check if `match_arg` is valid | true
+ArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of `param` attribute matches the value of `match_arg` attribute with approximation `+-aprx`, does *NOT* check if `match_arg` is valid | true
 VarArgMatch(String param, String match_arg) | Check that value of `param` attribute matches the value of `match_arg` attribute, works only if `match_arg` is valid | true
-VarArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of `param` attribute matches the value of `match_arg` attribute with approximation `aprx`, works only if `match_arg` is valid | true
+VarArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of `param` attribute matches the value of `match_arg` attribute with approximation `+-aprx`, works only if `match_arg` is valid | true
 CalcSpeed(String measured_attribute) | Calculates instantaneous speed of `measured_attribute` = (`value` - `last value`) / (`update time` - `last update time`) | 0.0
 Changed(String measured_attribute) | Check if the value has changed since last update | false
 ContainsString(String param, String match_str) | Check that `param` attribute's value contains a string `match_str`. Only applicable to string attributes. | false 
@@ -35,7 +44,7 @@ LogicalOr(String... check_list) | Logical `OR` operation for a list of boolean a
 LowerThreshold(String param, Object threshold) | Check if the value of `param` attribute is less than `threshold` | true
 LowerArgThreshold(String param, String arg_threshold) | Check if the value of `param` attribute is less than the value of attribute `arg_threshold`, does not check if `arg_threshold` attribute is valid | true
 Match(String param, Object match_value) | Check that value of `param` attribute matches the `match_value` | true
-MatchAprx(String param, Object match_value, Object aprx) | Check that value of `param` attribute matches the `match_value` with approximation `aprx` | true
+MatchAprx(String param, Object match_value, Object aprx) | Check that value of `param` attribute matches the `match_value` with approximation `+-aprx` | true
 NotMatch(String param, Object match_value) | Check that value of `param` attribute does *NOT* match the `match_value` | true
 UpperThreshold(String param, Object threshold) | Check if the value of `param` attribute is greater than `threshold` | true
 UpperArgThreshold(String param, String arg_threshold) | Check if the value of `param` attribute is greater than the value of attribute `arg_threshold`, does not check if `arg_threshold` attribute is valid | true
