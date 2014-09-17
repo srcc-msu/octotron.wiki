@@ -3,10 +3,10 @@ Python is used instead of a custom configuration format - it is easy enough to u
 
 A typical model description should include next components:
 
+- [objects creation and modular system](Objects-creation-and-modular-system)
 - [attributes declaration](Attributes-declaration)
 - [rules declaration](Rules-declaration)
 - [reactions declaration](Reactions-declaration)
-- [objects creation and assignment attributes, rules and reaction to them](Objects-creation)
 - [declaration of links between objects](Links-creation)
 
 After you have finished a description of the model, see [model creation](Model-creation).
