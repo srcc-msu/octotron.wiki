@@ -23,13 +23,13 @@ float|Double
 
 There are 4 attributes type:
 
-* static - static attribute, that persists in a single state across all objects. Фny modification to the static attribute will affect all objects.
+* static - static attribute, that persists in a single state across all objects. Any modification to the static attribute will affect all objects.
 * const - constant attribute, that represents some constant, that should not be changed very often. 
 * sensor - attribute for storing any sensor values. Sensors - any external inputs.
-* var - attribute that is calculated by a rule, should not be modified manually.
+* var - attribute that is calculated by a rule, should not be modified manually. (see rules section for details)
 
 #### Attributes description
-Attributes are described by filling a corresponding section in python dictionary(see modules for details). The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes.
+Attributes are described by filling a corresponding section in python dictionary(see modules section for details). The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes.
 
 #### Valid/invalid attributes
 
