@@ -1,10 +1,17 @@
-Reactions are described as python dictionary: the key is a tuple: `(attribute_name, attribute_value)` - the reaction will be executed, when the `attribute_name` value equals to `attribute_value`; the value is the reaction.
+Reactions are described in corresponding section of module as python dictionary : the key is a match type: `Type(attribute_name, attribute_value)`. `Type` may be one of `Equals` and `NotEquals`. The reaction will be executed, when the `attribute_name` value equals/not equals to `attribute_value`; the value is the reaction.
+By default the response will be called only once, when the 'fail' occurs first time. Any consequent 'fails' will not cause the response. A single 'good' state will allow the response to be called again. This behavior may be changed with `Repeatable(True)` modification (see below).
 
-The reaction is declared as follows: `Reaction(response_begin, response_end, delay)`
+`Good Fail Fail Fail Fail` - response will be called only once.
+`Good Fail Fail Good Fail` - response will be called two times.
+
+The reaction is declared as follows: `response_begin` or `(response_begin, response_end)`
 - `response_begin` describes actions that will happen when reaction begins.
-- `response_end` describes actions that will happen when reaction ends.
-- `delay` is an optional parameter, it allows a reaction to wait `delay` seconds until executing `response_begin` actions.
-If the reaction condition changes during that time - the reaction will not be executed.
+- `response_end` describes actions that will happen when reaction ends. Nothing will be called if it is missing.
+
+The reaction condition may be modified by special conditions:
+* Delay(N) - the response will not not be called, if the condition will not persist for N or more seconds.
+* Repeat(N) - the response will not not be called, if the condition will not happen N or more times.
+* Repeatable(True|False) - the response will every time, when the 'fail' repeats, regardless if it is first time or not.
 
 There are 5 predefined classes of responses:
 - Info
@@ -49,22 +56,22 @@ Reaction(Danger("ems contact: fire detected. IMMEDIATE SHUTDOWN STARTED.", "type
 #### Example of UPS reactions
 ```python
 ups_snmp_reactions = {
-	("ups_capacity_ok", False) :
-		Reaction(Critical("ups: capacity is low", "type", "ip", "capacity")
-			, Recover("ups: capacity is ok", "type", "ip", "capacity")),
+	Equals("ups_capacity_ok", False).Repeat(2) :
+		(Critical("ups: capacity is low", "type", "ip", "capacity")
+		, Recover("ups: capacity is ok", "type", "ip", "capacity")),
 
-	("battery_status_ok", False) :
-		Reaction(Critical("ups: battery status changed", "type", "ip", "battery_status_ok")
-			, Recover("ups: battery status is ok", "type", "ip", "battery_status_ok")),
+	Equals("battery_status_ok", False) :
+		(Critical("ups: battery status changed", "type", "ip", "battery_status_ok")
+		, Recover("ups: battery status is ok", "type", "ip", "battery_status_ok")),
 
-	("output_status", "onLine") :
-		Reaction(Recover("ups: status is ok", "type", "ip", "output_status")),
+	Equals("output_status", "onLine") :
+		Recover("ups: status is ok", "type", "ip", "output_status"),
 
-	("output_status", "onBattery") :
-		Reaction(Critical("ups: power off, ups is on battery", "type", "ip", "output_status")),
+	Equals("output_status", "onBattery").Delay(10) :
+		Critical("ups: power off, ups is on battery", "type", "ip", "output_status"),
 
-	("output_status", "switchedBypass") :
-		Reaction(Info("ups: bypass mode", "type", "ip", "output_status")),
+	Equals("output_status", "switchedBypass").Repeatable(True) :
+		Info("ups: bypass mode", "type", "ip", "output_status"),
 }
 ```
 
