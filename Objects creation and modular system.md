@@ -22,7 +22,7 @@ You may pass any amount of modules to object creation functions - they will be m
 upses = CreateObjects(UPS_COUNT, ups_library_module, {
     "const" : { "type" : "ups", "ip" : "192.168.1.1" },
     "sensor" : { "ups_errors" : 0 },
-    "rule" : { "ups_ok" : Match("ups_errors", 0) }
+    "var" : { "ups_ok" : Match("ups_errors", 0) }
     "react" : { Equals("ups_ok", False) : Danger("UPS error, ip: {ip}") }
 })
 ```
