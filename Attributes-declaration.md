@@ -2,7 +2,7 @@
 
 Attributes are used to store any data in the model, the stored value can be accessed by attribute's name. 
 The value of the attribute mat be changed, but the value type can not be changed after first declaration and can not be renamed.
-All attributes, except "static" (see below) belongs to some objects - you can access them only through that object API.
+All attributes, except "static" (see below) belong to some objects - you can access them only through that object API.
 
 The valid attribute name must include only lowercase and uppercase letters, numbers and underscores. The name must not start with a number and usual user attributes should not start with underscore - such names may be reserved for service purpose. 
 Regexp to check user attributes names: `[a-zA-Z][a-zA-Z0-9_]*`
