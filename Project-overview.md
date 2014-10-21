@@ -14,8 +14,8 @@ Reaction is a set of action that will be invoked when an attribute becomes a cer
 
 The repository contains a small sample model, that can be used to explore and test the system.
 
-- Clone the repository and run the model(`make model run`, or see README for details). 
+- Clone the repository and run the model(`make run`, or see README for details). 
 - Visit http://127.0.0.1:4448/modify/import?path=obj(ip==10.0.0.1).out_n().q(lid==0)&name=temperature&value=99 in your browser, press enter if asked for credentials (empty username and pass)
 - The entry `very high cpu temperature` must appear in the log file in `log` directory.
 
-The samples includes a basic mail notification system. You can change mail recipient in scripts/mail_config.sh .To disable it, or to use your own scripts - change scripts entry in sample_src/config.json.
+The samples includes a basic mail notification system. You can change mail recipient in `scripts/mail_config.sh` .To disable it, or to use your own scripts - change scripts entry in `sample_src/config.json`.
