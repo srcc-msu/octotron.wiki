@@ -1,5 +1,12 @@
 Control operations provide administration information and control over the system.
 
+#### Shutting down the system
+
+##### example
+```c
+/control/quit
+```
+
 #### Change system execution mode `mode`
 Currently there is only one mode - silent. In silent mode no reactions will be invoked.
 - `silent` - turn on or off silent mode
