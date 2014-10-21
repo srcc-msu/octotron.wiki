@@ -8,7 +8,7 @@ Those functions create required objects and assign to them attributes, rules and
 ####Modular system
 
 Modules are python dictionaries, that contain special entries with next keys:
-* "static" - see [Attributes](Attributes-declaration)
+* "static" - (NIY)
 * "const" - see [Attributes](Attributes-declaration)
 * "sensor" - see [Attributes](Attributes-declaration)
 * "var" - see [Rules](Rules-declaration)
