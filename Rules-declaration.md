@@ -37,7 +37,6 @@ ArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of 
 VarArgMatch(String param, String match_arg) | Check that value of `param` attribute matches the value of `match_arg` attribute, works only if `match_arg` is valid | true
 VarArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of `param` attribute matches the value of `match_arg` attribute with approximation `+-aprx`, works only if `match_arg` is valid | true
 CalcSpeed(String measured_attribute) | Calculates instantaneous speed of `measured_attribute` = (`value` - `last value`) / (`update time` - `last update time`) | 0.0
-Changed(String measured_attribute) | Check if the value has changed since last update | false
 ContainsString(String param, String match_str) | Check that `param` attribute's value contains a string `match_str`. Only applicable to string attributes. | false 
 LogicalAnd(String... check_list) | Logical `AND` operation for a list of boolean attributes | true
 LogicalOr(String... check_list) | Logical `OR` operation for a list of boolean attributes | true
