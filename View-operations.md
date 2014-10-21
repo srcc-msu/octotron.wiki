@@ -22,7 +22,7 @@ There are also separate commands for each attribute type: `p_const`, `p_sensor`,
 /view/p_sensor?path=obj(node==node-34-01)
 ```
 
-#### show markers `show_suppressed`
+#### show suppressed reactions: `show_suppressed`
 Show all suppressed reactions in the system. 
 
 ##### example
@@ -30,7 +30,7 @@ Show all suppressed reactions in the system.
 /view/show_suppressed
 ```
 
-#### show markers `show_r`
+#### show reaction: `show_r`
 Show all reactions in the system. 
 - `format` format for printing data (csv, comma, nl, json, jsonp)
 
@@ -39,8 +39,8 @@ Show all reactions in the system.
 /view/show_r
 ```
 
-#### show markers `version`
-Show version of the dsl (python api), version of the request processor and version of the core system
+#### show version: `version`
+Show version of the dsl (python api), version of the request processor, version of the core system and neo4j version
 - `format` format for printing data (csv, comma, nl, json, jsonp)
 
 ##### example
