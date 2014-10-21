@@ -36,6 +36,7 @@ Responses are customized by applying chain methods to predefined templates. Each
 If you want to include value of some attribute to description, you can add the attribute name like this: `"value: {attribute_name}"` and it will be replaced in the runtime.
 
 By default the system searches attributes on the same entity, where the reaction occurs. To extend this behavior you can add the relative path to another entity, following rules of [graph query format](Graph-query-format). For example, to print the IP address of a neighbor with ingoing link: `"IP address: {in_n.uniq:ip}"`.
+The same method can be used for passing attributes values in parameters to the `Exec` script.
 
 ##### method: Msg
 Chain method `Msg(tag, message)` adds another message to user defined section.
