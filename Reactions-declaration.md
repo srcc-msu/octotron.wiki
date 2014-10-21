@@ -33,9 +33,9 @@ The response `message` with the `tag` will be included in user-defined descripti
 
 Responses are customized by applying chain methods to predefined templates. Each chain method generates a new response, accumulating all previous methods, and does not modify the existing response.
 
-If you want to include value of some attribute to description, you can add the attribute name like this: `value: {attribute_name}` and it will be replaced in the runtime.
+If you want to include value of some attribute to description, you can add the attribute name like this: `"value: {attribute_name}"` and it will be replaced in the runtime.
 
-By default the system searches attributes on the same entity, where the reaction occurs. To extend this behavior you can add the relative path to another entity, following rules of [graph query format](Graph-query-format). For example, to print the IP address of a neighbor with ingoing link: `IP address: {in_n.uniq:ip}`.
+By default the system searches attributes on the same entity, where the reaction occurs. To extend this behavior you can add the relative path to another entity, following rules of [graph query format](Graph-query-format). For example, to print the IP address of a neighbor with ingoing link: `"IP address: {in_n.uniq:ip}"`.
 
 ##### method: Msg
 Chain method `Msg(tag, message)` adds another message to user defined section.
@@ -45,7 +45,6 @@ Chain method `Msg(tag, message)` adds another message to user defined section.
 Chain method `Exec(String script_key, String... params)` executes a `script_key` script, it will get the specified `params` and default parameters from the system, see [this section](https://github.com/srcc-msu/octotron/wiki/Configuration-file#scripts-section).
 
 See [scripts/react_config.sh](https://github.com/srcc-msu/octotron/blob/master/scripts/react_config.sh) and [scripts/react_mail.sh](https://github.com/srcc-msu/octotron/blob/master/scripts/react_mail.sh) for example of a simple reaction.
-
 
 #### Example of a customized response
 ```python
