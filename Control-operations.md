@@ -1,13 +1,13 @@
 Control operations provide administration information and control over the system.
 
-#### Shutting down the system
+#### Shutting down the system: `quit`
 
 ##### example
 ```c
 /control/quit
 ```
 
-#### Change system execution mode `mode`
+#### Change system execution mode: `mode`
 Currently there is only one mode - silent. In silent mode no reactions will be invoked.
 - `silent` - turn on or off silent mode
 
@@ -17,7 +17,7 @@ Currently there is only one mode - silent. In silent mode no reactions will be i
 /control/mode?silent=false
 ```
 
-#### Print system snapshot `snapshot`
+#### Print system snapshot: `snapshot`
 Check all system reactions and print objects with errors.
 
 ##### example
@@ -25,7 +25,7 @@ Check all system reactions and print objects with errors.
 /control/snapshot
 ```
 
-#### Print import statistics `stat`
+#### Print import statistics: `stat`
 Show some statistics about import process - lengths of queues, number of requests for last minute and so on.
 
 ##### example
