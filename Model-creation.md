@@ -1,1 +1,1 @@
-All information about running the model is provided in [README](/srcc-msu/octotron/tree/master/README.md#model-description)
+All information about running the model is provided in [README](/srcc-msu/octotron/tree/master/README.md#requirements)
