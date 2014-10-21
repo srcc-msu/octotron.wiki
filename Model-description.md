@@ -1,4 +1,4 @@
-To describe a model you need to write a python script, which will generate a model and store it on the disk for a further usage.
+To describe a model you need to write a python script, which will generate and run a model. All model data will be stored in neo4j graph database, and will be loaded in consequent runs, IF the model description is unchanged.
 Python is used instead of a custom configuration format - it is easy enough to understand without previous Python usage experience and also allows to do some complex generation, if you need it.
 
 A typical model description should include next components:
