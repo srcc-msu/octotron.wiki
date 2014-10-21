@@ -1,8 +1,9 @@
-Graph query has a following syntax: `operation(params,..).operation(params,..).operation(params,..)`
+Graph query has a following syntax: `operation1(params...).operation2(params...).operation3(params...)`
+If the `params...` list is empty - parenthesizes may be omitted, ie (operation1.operation2.operation(params...)`
 
 Every graph query must start with a request to indexed attribute(indexed attributes are specified in [configuration file](Configuration-file)). Following operations modify a result of previous operations, allowing you to form a result you want.
 
-For example, if you need to get all objects, representing disks in nodes of a single chassis(with `number` 3), you may use next query:
+For example, if you need to get all objects, representing disks on nodes of a single chassis(with `number` 3), you may use next query:
 `obj(type==chassis).q(number==3).out_n(type==contain).q(type==node).out_n(type==contain).q(type==disk)`
 
 #### Table of all graph query operations
@@ -43,5 +44,5 @@ obj(type==queue).q(queue_name==regular)
 obj(node==node-34-01).out_n(type==contain).q(descr==eth0) 
 
 # get all chassis, that has overheating cpus
-obj(type==node).out_n(type==contain).q(type==cpu).q(temp_ok==false).in_n().in_n().uniq() 
+obj(type==node).out_n(type==contain).q(type==cpu).q(temp_ok==false).in_n.in_n.uniq
 ```
