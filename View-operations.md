@@ -1,47 +1,45 @@
 View operations allows to query any information about model state, but do not allow to change anything.
-`path` parameter always stands for a [graph query](Graph-query-format)
+`path` parameter always stands for a [graph query](Graph-query-format).
 
-#### Print operation: `p`
-Print attributes of objects or links
+All operations support(or will do so) `v` parameter for verbose output
+
+By default all information will be shown in formatted `json` format. If you pass callback parameter - you will get output in not formatted `jsonp` format.
+
+#### Show all attributes of entity: `entity`
+Show attributes of objects or links.
 - `path` specifies entities to print
-- `format` format for printing data (csv, comma, nl, json, jsonp)
-- (optional) `attributes` attributes to print, if missing - all attributes will be printed
-- (optional) `callback` - specifies the call back for jsonp format, must be specified with jsnop format
-
-There are also separate commands for each attribute type: `p_const`, `p_sensor`, `p_var`.
+- `type` allows to show attributes only of one type (const, sensor, var)
 
 ##### example
 ```c
-# print ip and node names of all nodes in csv format
-/view/p?path=obj(type==node)&attributes=ip,node&format=csv
+# show all attributes in json
+/view/entity?path=obj(type==node)
 
-# print all information about rack fans in jsonp format
-/view/p?path=obj(type==rack_fan)&format=jsonp&callback=test
+# show all attributes in jsonp format
+/view/entity?path=obj(type==rack_fan)&callback=test
 
-# print all sensor in the node
-/view/p_sensor?path=obj(node==node-34-01)
+# show all sensors on the node
+/view/entity?path=obj(node==node-34-01)&type=sensor
 ```
 
-#### show suppressed reactions: `show_suppressed`
+#### show suppressed reactions: `suppressed`
 Show all suppressed reactions in the system. 
 
 ##### example
 ```c
-/view/show_suppressed
+/view/suppressed
 ```
 
-#### show reaction: `show_r`
-Show all reactions in the system. 
-- `format` format for printing data (csv, comma, nl, json, jsonp)
+#### show reaction: `reaction`
+Show all reactions on specified object
 
 ##### example
 ```c
-/view/show_r
+/view/reaction?path=obj(node==node-54-01)
 ```
 
 #### show version: `version`
 Show version of the dsl (python api), version of the request processor, version of the core system and neo4j version
-- `format` format for printing data (csv, comma, nl, json, jsonp)
 
 ##### example
 ```c
