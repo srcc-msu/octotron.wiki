@@ -19,4 +19,4 @@ The repository contains a small sample model, that can be used to explore and te
 - The entry `very high cpu temperature` must appear in the log file in `log` directory
 - Also you can see the entry here: http://127.0.0.1:4448/control/snapshot
 
-The samples includes a basic mail notification system. You can change mail recipient in `scripts/mail_config.sh` .To disable it, or to use your own scripts - change scripts entry in `sample_model/config.json`.
+The samples includes a basic mail notification system, it uses `mail` command from `mailutils` - you must have all mail stuff configured. You can change mail recipient in `scripts/mail_config.sh`. To disable it, or to use your own scripts - change scripts entry in `sample_model/config.json`.
