@@ -17,26 +17,34 @@ ups_snmp_module = {
 #### Table of implemented rules
 
 Some rules use parameter dependency_type, it may be one of the following:
-*EDependencyType.SELF - сам объект
-*EDependencyType.OUT - соседи по исходящей связи 
-*EDependencyType.IN - соседи по входящей связи
-*EDependencyType.ALL - все соседи
+- EDependencyType.SELF - the object itself
+- EDependencyType.OUT - neighbors by outgoing links
+- EDependencyType.IN - neighbors by incoming links
+- EDependencyType.ALL - all neighbors
 
 Some rules have suffix `Aprx`. Such rules are used for comparing numbers with approximation. Ie `a ~= b` <=> `a > b - aprx && a < b + aprx`.
 
 Some rules have version with `Arg` suffix/prefix and without it. If the suffix presents, it means that the rule reads from the graph a required argument, if the suffix absents - the value must be specified directly in the rule.
 
+Rules with `ASoft` suffix are soft aggregation rules - they depend on few other attributes. If some of those attributes are invalid - the rule just skips them.
+
+Rules with `AStrict` suffix are strict aggregation rules - they depend on few other attributes. If some of those attributes are invalid - the rule turns invalid.
+
 Rule | Description | Default value
 ----|----|---
-AggregateDoubleSum(dependency_type, attribute1, attribute2, ..) | Get a sum of all double attributes in the list from objects, specified by the dependency_type | 0.0
-AggregateLongSum(dependency_type, attribute1, attribute2, ..) | Get a sum of all long attributes in the list from objects, specified by  the dependency_type | 0
-AggregateMatchCount(value, dependency_type, attribute1, attribute2, ..) | Get the number of attributes matching from the list with values matching `value` | 0
-AggregateNotMatchCount(String detect_str, Object match) | Get the number of attributes matching from the list with values *NOT* matching `value` | 0
+ASoftDoubleSum(dependency_type, attribute1, attribute2, ..) | Get a sum of all double attributes in the list from objects, specified by the dependency_type | 0.0
+ASoftLongSum(dependency_type, attribute1, attribute2, ..) | Get a sum of all long attributes in the list from objects, specified by  the dependency_type | 0
+ASoftMatchCount(value, dependency_type, attribute1, attribute2, ..) | Get the number of attributes matching from the list with values matching `value` | 0
+ASoftNotMatchCount(String detect_str, Object match) | Get the number of attributes matching from the list with values *NOT* matching `value` | 0
+AStrictDoubleSum(dependency_type, attribute1, attribute2, ..) | Get a sum of all double attributes in the list from objects, specified by the dependency_type | 0.0
+AStrictLongSum(dependency_type, attribute1, attribute2, ..) | Get a sum of all long attributes in the list from objects, specified by  the dependency_type | 0
+AStrictMatchCount(value, dependency_type, attribute1, attribute2, ..) | Get the number of attributes matching from the list with values matching `value` | 0
+AStrictNotMatchCount(String detect_str, Object match) | Get the number of attributes matching from the list with values *NOT* matching `value` | 0
 ArgMatch(String param, String match_arg) | Check that value of `param` attribute matches the value of `match_arg` attribute, does *NOT* check if `match_arg` is valid | true
 ArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of `param` attribute matches the value of `match_arg` attribute with approximation `+-aprx`, does *NOT* check if `match_arg` is valid | true
 VarArgMatch(String param, String match_arg) | Check that value of `param` attribute matches the value of `match_arg` attribute, works only if `match_arg` is valid | true
 VarArgMatchAprx(String param, String match_arg, Object aprx) | Check that value of `param` attribute matches the value of `match_arg` attribute with approximation `+-aprx`, works only if `match_arg` is valid | true
-CalcSpeed(String measured_attribute) | Calculates instantaneous speed of `measured_attribute` = (`value` - `last value`) / (`update time` - `last update time`) | 0.0
+Speed(String measured_attribute) | Calculates speed of `measured_attribute` = (`value` - `last value`) / (`update time` - `last update time`) | 0.0
 ContainsString(String param, String match_str) | Check that `param` attribute's value contains a string `match_str`. Only applicable to string attributes. | false 
 LogicalAnd(String... check_list) | Logical `AND` operation for a list of boolean attributes | true
 LogicalOr(String... check_list) | Logical `OR` operation for a list of boolean attributes | true
