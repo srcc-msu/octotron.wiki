@@ -22,6 +22,20 @@ Show attributes of objects or links.
 /view/entity?path=obj(node==node-34-01)&type=sensor
 ```
 
+#### Show some attributes on objects: `attribute`
+Shows selected attributes on objects, allows to format them in csv format.
+- `format` format for output (csv, json, jsonp)
+- `names` list of attribute`s names to shpw
+
+##### example
+```c
+# show temperatures and ip of all rkp in json format
+/view/attribute?path=obj(type==rkp)&names=ip,temperature
+
+# show all nodes, that failed ssh check in csv format
+/view/attribute?path=obj(node).q(ssh==false)&names=ip,ssh,ping&format=csv
+```
+
 #### show suppressed reactions: `suppressed`
 Show all suppressed reactions in the system. 
 
