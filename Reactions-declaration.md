@@ -1,4 +1,6 @@
-Reactions are described in corresponding section of module as python dictionary : the key is a match type: `Type(attribute_name, attribute_value)`. `Type` may be one of `Equals` and `NotEquals`. The reaction will be executed, when the `attribute_name` value equals/not equals to `attribute_value`; the value is the reaction.
+Reactions are described in corresponding section of module as python dictionary : the key is a match type: `Type(attribute_name, attribute_value)`, the value is the reaction.
+`Type` may be one of `Equals`, `NotEquals` and `Invalid`. The reaction will be executed, when the `attribute_name` value equals/not equals to `attribute_value` or when attributes becomes invalid;
+
 By default the response will be called only once, when the 'fail' occurs first time. Any consequent 'fails' will not cause the response. A single 'good' state will allow the response to be called again. 
 
 `Good Fail Fail Fail Fail` - response will be called only once.
