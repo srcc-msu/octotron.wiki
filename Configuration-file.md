@@ -21,6 +21,19 @@ Example of configuration:
 		"path" : "dbs/"
 	},
 
+	"scripts" :
+	{
+		"on_start" : "scripts/octotron_start.sh",
+		"on_finish" : "scripts/octotron_finish.sh",
+		"on_crash" : "scripts/octotron_crash.sh",
+
+		"on_critical" : "scripts/react_mail.sh",
+		"on_danger" : "scripts/react_mail.sh",
+		"on_warning" : "scripts/react_mail.sh",
+		"on_info" : "scripts/react_mail.sh",
+		"on_recover" : "scripts/react_mail.sh"
+	},
+
 	"graph" :
 	{
 		"object_index" : ["type", "node", "ip"],
@@ -34,19 +47,6 @@ Example of configuration:
 		"view" : { "user" : "", "password" : "" },
 		"modify" : { "user" : "", "password" : "" },
 		"control" : { "user" : "", "password" : "" }
-	},
-
-	"scripts" :
-	{
-		"on_start" : "scripts/octotron_start.sh",
-		"on_finish" : "scripts/octotron_finish.sh",
-		"on_crash" : "scripts/octotron_crash.sh",
-
-		"on_critical" : "scripts/react_mail.sh",
-		"on_danger" : "scripts/react_mail.sh",
-		"on_warning" : "scripts/react_mail.sh",
-		"on_info" : "scripts/react_mail.sh",
-		"on_recover" : "scripts/react_mail.sh"
 	}
 }
 ```
@@ -61,8 +61,8 @@ Example of configuration:
 - system.log_dir - directory for log files
 
 #### `graph` section
-- graph.object_index - list of objects properties, which will be added to the DB index. 
-- graph.object_index - list of links properties, which will be added to the DB index. 
+- graph.object_index - list of objects properties, which will be added to the DB index.
+- graph.object_index - list of links properties, which will be added to the DB index.
 
 #### `http` section
 - http.port - port where the http request processor will listen
@@ -88,7 +88,6 @@ Scripts `on_critical`, `on_danger`, `on_warning`, `on_info`, `on_recover` will b
 - $3.. - rest parameters will be used for user defined message
 
 
-If the user provides a custom parameters to `Exec` function, the will be inserted in the beginning and default parameters will be shifted.
+If the user provides a custom parameters to `Exec` function, they will be inserted in the beginning and default parameters will be shifted.
 
 The sample configuration contains some examples for reacting by sending a mail messages - see in [/scripts/](/srcc-msu/octotron/tree/master/scripts) directory.
-
