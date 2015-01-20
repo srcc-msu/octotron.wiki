@@ -36,7 +36,7 @@ Shows selected attributes on objects, allows to format them in csv format.
 /view/attribute?path=obj(node).q(ssh==false)&names=ip,ssh,ping&format=csv
 ```
 
-#### show suppressed reactions: `suppressed`
+#### Show suppressed reactions: `suppressed`
 Show all suppressed reactions in the system. 
 
 ##### example
@@ -44,7 +44,7 @@ Show all suppressed reactions in the system.
 /view/suppressed
 ```
 
-#### show reaction: `reaction`
+#### Show reaction: `reaction`
 Show all reactions on specified object
 
 ##### example
@@ -52,7 +52,7 @@ Show all reactions on specified object
 /view/reaction?path=obj(node==node-54-01)
 ```
 
-#### show version: `version`
+#### Show version: `version`
 Show version of the dsl (python api), version of the request processor, version of the core system and neo4j version
 
 ##### example
