@@ -10,7 +10,7 @@ Those functions create required objects and assign to them attributes, rules and
 Modules are python dictionaries, that contain special entries with next keys:
 * "static" - see [Attributes](Attributes-declaration)
 * "const" - see [Attributes](Attributes-declaration)
-* "sensor" - see [Attributes](Attributes-declaration)
+* "sensor" - see [Sensors](Sensors-declaration)
 * "var" - see [Rules](Rules-declaration)
 * "trigger" - see [Triggers](Triggers-declaration)
 * "react" - see [Reactions](Reactions-declaration)
