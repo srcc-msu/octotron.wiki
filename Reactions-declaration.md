@@ -1,22 +1,37 @@
-Reactions are described in corresponding section of module as python dictionary : the key is a match type: `Type(attribute_name, attribute_value)`, the value is the reaction.
-`Type` may be one of `Equals`, `NotEquals` and `Invalid`. The reaction will be executed, when the `attribute_name` value equals/not equals to `attribute_value` or when attributes becomes invalid;
+Reactions are described in corresponding section of module as python dictionary : the key is a reaction name, the value is the reaction object.
 
-By default the response will be called only once, when the 'fail' occurs first time. Any consequent 'fails' will not cause the response. A single 'good' state will allow the response to be called again. 
+Reaction object has set of properties, that must be set to configure the reaction.
+
+Example of reaction description:
+
+```python
+	"react" : {
+		"notify_temperature" : Reaction()
+			.On("bad_temperature")
+			.Off("disable_all")
+			.Begin(Danger("tag", "TEMPERATURE")
+				.Msg("msg", "very high cpu temperature: {temperature}"))
+			.End(Recover("tag", "TEMPERATURE")
+				.Msg("msg", "temperature is back to normal: {temperature}"))
+			.Repeatable()
+	}
+```
+
+* On(trigger name[, repeat_delay][, time_delay]) - required triggers. Optional parameters can be used to specify how many times triggers must be triggered or how many seconds it must remain activated to begin the response.
+* Off(trigger name) - prohibited triggers
+* Begin(response) - starting reaction
+* End(response) - finishing reaction
+* Repeatable() - reaction is repeatable
+
+The reaction will be executed, when all triggers, specified with `On` property are triggered and all triggers, specified with `Off` property are not triggered.
+
+By default the response will be called only once, when the a 'fail' occurs first time. Any consequent 'fails' will not cause the response. A single 'good' state will allow the response to be called again. 
 
 `Good Fail Fail Fail Fail` - response will be called only once.
 
 `Good Fail Fail Good Fail` - response will be called two times.
 
-This behavior may be changed with `Repeatable(True)` modification (see below).
-
-The reaction is declared as follows: `response_begin` or `(response_begin, response_end)`
-- `response_begin` describes actions that will happen when reaction begins.
-- `response_end` describes actions that will happen when reaction ends. Nothing will be called if it is missing.
-
-The reaction condition may be modified by special conditions:
-* Delay(N) - the response will be called, only when the condition persists for N or more seconds.
-* Repeat(N) - the response will be called, only when the condition repeats N or more times.
-* Repeatable(True|False) - the response will be called every time, when the 'fail' repeats, regardless if it is first time or not.
+This behavior may be changed by specifying `Repeatable()` property (see below).
 
 There are 5 predefined classes of responses:
 - Info
@@ -60,73 +75,18 @@ Danger("tag", "ENVIRONMENT")
 #### Example of UPS reactions
 ```python
 ups_snmp_reactions = {
-	Equals("ups_capacity_ok", False).Repeat(2) :
-		( Critical("tag", "POWER")
-			.Msg("msg", "ups({ip}): capacity is low")
-		, Recover("tag", "POWER")
+	"notify_ups_bad_capacity" : Reaction()
+		.On("ups_bad_capacity", 2, 0)
+		.Begin(Critical("tag", "POWER")
+			.Msg("msg", "ups({ip}): capacity is low"))
+		.End(Recover("tag", "POWER")
 			.Msg("msg", "ups({ip}): capacity is ok", "type")),
 
-	Equals("battery_status_ok", False) :
-		(Critical("tag", "POWER")
-			.Msg("msg", "ups({ip}): battery status changed: {battery_status_ok})
-		, Recover("tag", "POWER")
-			.Msg("msg", "ups({ip}): battery status is ok: {battery_status_ok}))
-}
-```
-
-#### Example of a logfile entry (json format)
-
-```json
-{
-    "info": {
-        "status": "WARNING",
-        "time": 1413807437
-    },
-    "model": {
-        "attribute": {
-            "AID": 82816,
-            "name": "reallocated_sector_ct_ok",
-            "value": false
-        },
-        "entity": {
-            "const": {
-                "AID": 82800,
-                "_static_disk_temp_max": 40,
-                "type": "disk"
-            },
-            "sensor": {
-                "current_pending_sector": 0,
-                "hardware_ecc_recovered": 1635334,
-                "offline_uncorrectable": 0,
-                "reallocated_sector_ct": 590,
-                "reported_uncorrect": 0,
-                "seek_error_rate": 0,
-                "spin_retry_count": 0,
-                "temperature_celsius": 23,
-                "udma_crc_error_count": 0
-            },
-            "var": {
-                "current_pending_sector_ok": true,
-                "offline_uncorrectable_ok": true,
-                "reallocated_sector_ct_ok": false,
-                "reported_uncorrect_ok": true,
-                "spin_retry_count_ok": true,
-                "temp_ok": true,
-                "udma_crc_error_count_ok": true
-            }
-        },
-        "reaction": {
-            "AID": 82823,
-            "repeated": 1,
-            "template AID": 9
-        }
-    },
-    "surround": [],
-    "usr": {
-        "descr": "reallocated_sector_ct growing",
-        "loc": "node-37-09",
-        "msg": "disk on node-37-09 reallocated_sector_ct growing : 590",
-        "tag": "DISK"
-    }
+	"notify_battery_status" : Reaction()
+		.On("battery_status_changed")
+		.Begin(Critical("tag", "POWER")
+			.Msg("msg", "ups({ip}): battery status changed: {battery_status}))
+		.End(Recover("tag", "POWER")
+			.Msg("msg", "ups({ip}): battery status is ok: {battery_status}))
 }
 ```
