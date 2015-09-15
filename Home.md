@@ -1,4 +1,4 @@
-Mostly up-to-date with v.3.4.3-rc https://github.com/srcc-msu/octotron/releases/tag/v3.4.3-rc
+Updating documentation to v 4.1.0 (in progress, 15.09.2015) https://github.com/srcc-msu/octotron/releases/tag/v4.1.0
 
 - [Project overview](Project-overview)
 - [Model description](Model-description)
