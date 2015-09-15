@@ -5,7 +5,7 @@ A typical model description should include next components:
 
 - [objects creation and modular system](Objects-creation-and-modular-system)
 - [attributes declaration](Attributes-declaration)
-- [sensor declaration](Sensor-declaration)
+- [sensor declaration](Sensors-declaration)
 - [rules declaration](Rules-declaration)
 - [triggers declaration](Triggers-declaration)
 - [reactions declaration](Reactions-declaration)
