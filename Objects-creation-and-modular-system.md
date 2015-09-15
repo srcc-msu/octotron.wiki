@@ -8,10 +8,11 @@ Those functions create required objects and assign to them attributes, rules and
 ####Modular system
 
 Modules are python dictionaries, that contain special entries with next keys:
-* "static" - (NIY)
+* "static" - see [Attributes](Attributes-declaration)
 * "const" - see [Attributes](Attributes-declaration)
 * "sensor" - see [Attributes](Attributes-declaration)
 * "var" - see [Rules](Rules-declaration)
+* "trigger" - see [Triggers](Triggers-declaration)
 * "react" - see [Reactions](Reactions-declaration)
 
 You may pass any amount of modules to object creation functions - they will be merged together. We provide some modules in octopy_lib, you may describe your own modules, or declare them in-place, see [sample](/srcc-msu/octotron/tree/master/sample_model/sample.py) and [sample_lib](/srcc-msu/octotron/tree/master/sample_model/sample_lib.py)
@@ -21,8 +22,8 @@ You may pass any amount of modules to object creation functions - they will be m
 ```python
 upses = CreateObjects(UPS_COUNT, ups_library_module, {
     "const" : { "type" : "ups", "ip" : "192.168.1.1" },
-    "sensor" : { "ups_errors" : 0 },
-    "var" : { "ups_ok" : Match("ups_errors", 0) }
-    "react" : { Equals("ups_ok", False) : Danger("UPS error, ip: {ip}") }
+    "sensor" : { "ups_errors" : Long() },
+    "trigger" : { "ups_errors" : GT("ups_errors", 0) }
+    "react" : { "notify" : Reaction().On("ups_errors").Begin(Danger("UPS error, ip: {ip}")) }
 })
 ```
