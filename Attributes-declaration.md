@@ -43,7 +43,11 @@ ups_snmp_module = {
 	},
 
 	"sensor" : {
-		"capacity" : 100,
+		"capacity" : Long(),
+	},
+
+	"var" : {
+		"capacity_speed" : Speed("capacity"),
 	},
 
 	"trigger" : {
