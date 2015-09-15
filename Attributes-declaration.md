@@ -10,30 +10,22 @@ Regexp to check service attributes names: `_[a-zA-Z0-9_]*`
 
 #### Attributes value types
 
-Attribute types must conform to allowed Java types. Other types are not allowed for now.
-
-Python type| Java type 
------------|----------
-string|String
-bool|Boolean
-long|Long
-int|Long
-float|Double
+Attribute types must conform to allowed Java types. Other types are not allowed for now. Only allowed types are: String, Boolean, Long, Double.
 
 #### Attributes types
 
-There are 4 attributes type:
+There are 5 attributes type:
 
-* static - static attribute, that persists in a single state across all objects. Any modification to the static attribute will affect all objects (NIY).
+* static - static attribute, that persists in a single state across all objects. Any modification to the static attribute will affect all objects.
 * const - constant attribute, that represents some constant, that should not be changed very often. It is stored individually on every object.
 * sensor - attribute for storing any sensor values. Sensors - any external inputs.
 * var - attribute that is calculated by a rule, should not be modified manually. (see [rules](Rules-declaration) section for details)
+* trigger - attribute that acts like a boolean var attribute. It is intentionally separated from vars - only triggers may be used in reactions conditions.
 
 #### Attributes description
-Attributes are described by filling a corresponding section in a module(see [modules](Objects-creation-and-modular-system) section for details). The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes (NIY).
+Attributes are described by filling a corresponding section in a module(see [modules](Objects-creation-and-modular-system) section for details). The key declares the attribute name, the value declares the attribute default value and type. Each object will get an individual copy of the specified attributes with exception of static attributes.
 
 #### Valid/invalid attributes
-
 Valid/invalid is a special flag, assigned to attribute by API (see [system control](System-control)).
 At the beginning attributes is treated as invalid, until it gets a first update through `import` operation. After the first update only the flag flag will be checked.
 
@@ -42,17 +34,20 @@ Invalid attributes will be ignored when calculating rules or invoking reaction.
 #### Example of UPS attributes:
 ```python
 ups_snmp_module = {
+	"static" : {
+		"capacity_min" : 30
+	},
+
 	"const" : {
 		"type" : "ups",
-		"static_capacity_min" : 30
 	},
 
 	"sensor" : {
 		"capacity" : 100,
 	},
 
-	"var" : {
-		"ups_capacity_ok" : LowerArgThreshold("capacity", "static_capacity_min"),
+	"trigger" : {
+		"low_capacity" : LTArg("capacity", "capacity_min"),
 	}
 }
 ```
