@@ -32,3 +32,16 @@ Mark the attribute as valid or invalid, invalid attributes are ignored when calc
 /modify/set_valid?path=obj(ip==192.168.1.3)&name=contact
 /modify/set_invalid?path=obj(node==node-34-01)&name=temp
 ```
+
+#### Suppress/unsuppress reaction: `suppress` `unsuppress`
+Suppressing reaction will prevent it from executing, when all required triggers are ready.
+Suppressed reaction will still occur in log file.
+
+- `name` name of the reaction to be suppressed
+- `description` (optional) string description for suppressed reaction
+
+##### example
+```c
+/modify/suppress?path=obj(ip==192.168.1.3)&name=notify_ping_failed&description=spam
+/modify/unsuppress?path=obj(node==node-34-01)&name=notify_disk_error
+```
