@@ -3,7 +3,7 @@ Important moment - import operations perform a strict type checking and terminat
 
 #### Import request: `import`
 Add specified data to the import queue, such update will cause recalculation of rules and invocation of reactions.
-Note: import does not produce a result immediately, the import request is queued and will be executed after completion of earlier request.
+Note: import does not produce a result immediately, the request is queued and will be executed after completion of earlier request.
 - `path` - object to be updated
 - `name` - name of the attribute to be updated
 - `value` - new value, must be same type as previous
@@ -13,6 +13,16 @@ Note: import does not produce a result immediately, the import request is queued
 /modify/import?path=obj(node==node-34-01)&name=node_check&value=false
 ```
 
+#### Trigger activation request: `activate`
+Add trigger activation to task queue, such update will cause recalculation of dependent attributes and invocation of reactions.
+Note: activation does not produce a result immediately, the request is queued and will be executed after completion of earlier request.
+- `path` - object to be updated
+- `name` - name of the attribute to be updated
+
+##### example
+```c
+/modify/activate?path=obj(node==node-34-01)&name=disk_error
+```
 #### Invalidation/validation of an attribute: `set_valid` `set_invalid`
 Mark the attribute as valid or invalid, invalid attributes are ignored when calculating rules. If the rule depends on invalid attribute - it will return a default value.
 - `name` name of the attributes to be changed
