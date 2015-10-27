@@ -61,3 +61,11 @@ Show all sensors in path with timeouts in csv format.
 /view/import_map?path=obj(type==ups)
 /view/import_map?path=obj(type==rkp)&names=_id
 ```
+
+#### Count entities: `Count`
+Return count of objects, mathing the `path`. Plain number - not in json, TODO: fix.
+
+##### example
+```c
+/view/count?path=obj(type==rkp)
+```
