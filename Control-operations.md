@@ -32,3 +32,19 @@ Show some statistics about import process - lengths of queues, number of request
 ```c
 /control/stat
 ```
+
+#### Run selftest: `selftest`
+Run self diagnosis and check free space on disk.
+
+##### example
+```c
+/control/selftest
+```
+
+#### Show outdated sensors: `timeout`
+Show sensor, which were not updated in specified(during creation) timeout interval.
+
+##### example
+```c
+/control/timeout
+```
